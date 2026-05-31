@@ -20,6 +20,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -31,6 +32,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import mg.jn.seralink.R
 
 val GreenPrimary = Color(0xFF2E7D32)
 val GreenLight = Color(0xFFE8F5E9)
@@ -172,7 +174,11 @@ fun LoginScreen(navController: NavController) {
                         onValueChange = { email = it },
                         placeholder = { Text("votre@email.mg", color = Color.LightGray) },
                         leadingIcon = {
-                            Icon(Icons.Default.Email, contentDescription = null, tint = Color.Gray)
+                            Icon(
+                                Icons.Default.Email,
+                                contentDescription = null,
+                                tint = Color.Gray
+                            )
                         },
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
@@ -205,7 +211,11 @@ fun LoginScreen(navController: NavController) {
                         value = password,
                         onValueChange = { password = it },
                         leadingIcon = {
-                            Icon(Icons.Default.Lock, contentDescription = null, tint = Color.Gray)
+                            Icon(
+                                Icons.Default.Lock,
+                                contentDescription = null,
+                                tint = Color.Gray
+                            )
                         },
                         trailingIcon = {
                             IconButton(onClick = { passwordVisible = !passwordVisible }) {
@@ -285,14 +295,23 @@ fun LoginScreen(navController: NavController) {
                         shape = RoundedCornerShape(12.dp),
                         border = BorderStroke(1.dp, Color(0xFFE0E0E0))
                     ) {
-                        Text(
-                            "G",
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 18.sp,
-                            color = Color(0xFF4285F4)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text("Continuer avec Google", fontSize = 14.sp, color = Color.DarkGray)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.Center
+                        ) {
+                            Icon(
+                                painter = painterResource(id = R.drawable.ic_google),
+                                contentDescription = "Google",
+                                modifier = Modifier.size(24.dp),
+                                tint = Color.Unspecified
+                            )
+                            Spacer(modifier = Modifier.width(12.dp))
+                            Text(
+                                "Continuer avec Google",
+                                fontSize = 14.sp,
+                                color = Color.DarkGray
+                            )
+                        }
                     }
                 }
             }
